@@ -1,10 +1,7 @@
 with open("input.txt") as f:
     input = f.readlines()[0]
 
-def sorter(colour):
-    return "oygbvr".index(colour)
-
-arranged = sorted(list(input), key=sorter, reverse=True)
+arranged = sorted(list(input), key=lambda c: "oygbvr".index(c), reverse=True)
 
 pattern = "roygbv"
 curr_col = "r"
@@ -15,5 +12,5 @@ for instr in arranged:
     if instr == curr_col: count += 6
 
     curr_col = instr
-    
+
 print(count)
