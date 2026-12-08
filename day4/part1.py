@@ -1,14 +1,12 @@
 with open("input.txt") as f:
     barcodes = [line.strip() for line in f]
 
-def valid_sequence(barcode, length):
-    sequence = ["?"] * length
-    for count, value in enumerate(barcode):
-        if value == "?": continue
+def valid_sequence(known, length):
+    sequence = {}
+    for idx, value in known:
+        pos = idx % length
 
-        pos = count % length
-
-        if sequence[pos] not in ("?", value):
+        if pos in sequence and sequence[pos] != value:
             return False
 
         sequence[pos] = value
@@ -18,9 +16,11 @@ def valid_sequence(barcode, length):
 total = 0
 
 for barcode in barcodes:
-    for i in range(1, len(barcode) + 1):
-        if valid_sequence(barcode, i):
-            total += i
+    known = [(i, v) for i, v in enumerate(barcode) if v != "?"]
+
+    for length in range(1, len(barcode) + 1):
+        if valid_sequence(known, length):
+            total += length
             break
 
 print(total)
