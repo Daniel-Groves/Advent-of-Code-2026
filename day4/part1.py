@@ -1,18 +1,19 @@
 with open("input.txt") as f:
-    barcodes = [list(line.strip()) for line in f]
+    barcodes = [line.strip() for line in f]
 
 def valid_sequence(barcode, length):
     sequence = ["?"] * length
     for count, value in enumerate(barcode):
-        seq_pos = count % length
-        if value == "?" or sequence[seq_pos] == value:
-            continue
-        elif sequence[seq_pos] == "?":
-            sequence[seq_pos] = value
-        else:
+        if value == "?": continue
+
+        pos = count % length
+
+        if sequence[pos] not in ("?", value):
             return False
 
-    return "".join(sequence)
+        sequence[pos] = value
+
+    return True
 
 total = 0
 
