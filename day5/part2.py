@@ -25,12 +25,11 @@ def use_instr(instr, num):
         if num == "0": new_num = instr
         else: new_num = num + instr
 
-    if len(new_num) > 4: 
-        return num
-    else: return new_num
+    if len(new_num) > 4: return num
+    return new_num
 
-stack = {"0"}
-reached = set()
+stack = ["0"]
+reached = {"0"}
 
 while stack:
     num = stack.pop()
@@ -39,7 +38,7 @@ while stack:
         if result in reached: continue
         else:
             reached.add(result)
-            stack.add(result)
+            stack.append(result)
 
 total = 0
 for num in reached:

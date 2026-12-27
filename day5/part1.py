@@ -27,13 +27,13 @@ def use_instr(instr, num):
 reached = set()
 
 for i in instrs:
+    step1 = use_instr(i, "0")
+    reached.add(step1)
     for j in instrs:
+        step2 = use_instr(j, step1)
+        reached.add(step2)
         for k in instrs:
-            step1 = use_instr(i, "0")
-            step2 = use_instr(j, step1)
             final = use_instr(k, step2)
-            reached.add(step1)
-            reached.add(step2)
             reached.add(final)
 
 total = 0
